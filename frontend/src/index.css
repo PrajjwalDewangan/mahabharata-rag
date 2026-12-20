@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 38 38% 95%;
+    --foreground: 28 24% 12%;
+    --card: 38 35% 97%;
+    --card-foreground: 28 24% 12%;
+    --popover: 38 35% 97%;
+    --popover-foreground: 28 24% 12%;
+    --primary: 22 72% 45%;
+    --primary-foreground: 38 40% 98%;
+    --secondary: 37 28% 90%;
+    --secondary-foreground: 28 24% 18%;
+    --muted: 37 26% 91%;
+    --muted-foreground: 28 14% 44%;
+    --accent: 36 32% 88%;
+    --accent-foreground: 28 24% 14%;
+    --border: 35 24% 81%;
+    --input: 35 24% 81%;
+    --ring: 22 72% 45%;
+    --radius: 0.65rem;
+  }
+
+  .dark {
+    --background: 24 14% 9%;
+    --foreground: 36 25% 92%;
+    --card: 24 13% 12%;
+    --card-foreground: 36 25% 92%;
+    --popover: 24 13% 12%;
+    --popover-foreground: 36 25% 92%;
+    --primary: 24 78% 55%;
+    --primary-foreground: 24 14% 8%;
+    --secondary: 24 12% 17%;
+    --secondary-foreground: 36 22% 88%;
+    --muted: 24 12% 16%;
+    --muted-foreground: 32 12% 60%;
+    --accent: 24 14% 20%;
+    --accent-foreground: 36 25% 94%;
+    --border: 24 12% 21%;
+    --input: 24 12% 22%;
+    --ring: 24 78% 55%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+/* Refined custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}

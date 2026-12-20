@@ -3,31 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mahabharata RAG — KMG Translation Explorer</title>
+  <title>Mahābhārata RAG — KMG Translation Explorer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
 
   <style>
     :root {
       --ink:         #1a1510;
       --ink-soft:    #4a3f30;
-      --ink-muted:   #8a7a68;
-      --parchment:   #f5f0e8;
-      --parchment-2: #ede6d6;
-      --parchment-3: #e2d9c5;
-      --saffron:     #c8692a;
-      --saffron-dim: #d4895a;
-      --gold:        #b8972a;
-      --gold-dim:    #d4b84a;
-      --border:      #c8b89a;
-      --border-soft: #ddd0b8;
+      --ink-muted:   #827260;
+      --parchment:   #f6f1e7;
+      --parchment-2: #eee7d7;
+      --parchment-3: #e3d9c4;
+      --saffron:     #c45d22;
+      --saffron-dim: #d68553;
+      --gold:        #a5811c;
+      --border:      #cbbba0;
+      --border-soft: #dfd3bc;
+      --shadow:      0 10px 34px rgba(26, 21, 16, 0.14);
 
       --font-display: 'Crimson Pro', Georgia, serif;
       --font-mono:    'DM Mono', 'Courier New', monospace;
 
-      --radius: 3px;
-      --transition: 180ms ease;
+      --radius: 4px;
+      --transition: 170ms ease;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -43,37 +43,44 @@
 
     .layout {
       display: grid;
-      grid-template-columns: 1fr 340px;
+      grid-template-columns: 1fr 350px;
       grid-template-rows: auto 1fr auto;
       grid-template-areas:
         "header  header"
         "chat    sources"
         "input   sources";
-      height: 100vh;
-      max-width: 1280px;
+      height: 100dvh;
+      max-width: 1320px;
       margin: 0 auto;
     }
 
+    /* ── Header ─────────────────────────────────────────────── */
     .header {
       grid-area: header;
       border-bottom: 1px solid var(--border);
-      padding: 18px 32px;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--parchment);
+      flex-wrap: wrap;
+    }
+
+    .header-brand {
       display: flex;
       align-items: baseline;
-      gap: 20px;
-      background: var(--parchment);
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
     .header-title {
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       font-weight: 600;
       letter-spacing: 0.01em;
       color: var(--ink);
     }
 
-    .header-title span {
-      color: var(--saffron);
-    }
+    .header-title span { color: var(--saffron); }
 
     .header-subtitle {
       font-size: 0.85rem;
@@ -87,70 +94,90 @@
       display: flex;
       gap: 10px;
       align-items: center;
+      flex-wrap: wrap;
     }
 
-    .btn-reset {
+    .parva-select {
       font-family: var(--font-mono);
       font-size: 0.72rem;
+      color: var(--ink-soft);
+      background: var(--parchment-2);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      outline: none;
+      max-width: 210px;
+    }
+
+    .parva-select:focus { border-color: var(--saffron-dim); }
+
+    .btn-ghost {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
       color: var(--ink-muted);
       background: none;
       border: 1px solid var(--border);
-      padding: 5px 12px;
+      padding: 5px 11px;
       border-radius: var(--radius);
       cursor: pointer;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      transition: color var(--transition), border-color var(--transition);
+      transition: color var(--transition), border-color var(--transition), background var(--transition);
     }
 
-    .btn-reset:hover {
+    .btn-ghost:hover {
       color: var(--saffron);
       border-color: var(--saffron-dim);
+      background: rgba(196, 93, 34, 0.05);
     }
 
+    .btn-sources-mobile { display: none; }
+
+    /* ── Chat Pane ──────────────────────────────────────────── */
     .chat-pane {
       grid-area: chat;
       overflow-y: auto;
-      padding: 28px 36px 12px;
+      padding: 26px 34px 16px;
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      gap: 26px;
       scroll-behavior: smooth;
     }
 
     .empty-state {
       margin: auto;
       text-align: center;
-      max-width: 480px;
-      padding: 40px 0;
+      max-width: 520px;
+      padding: 30px 0;
     }
 
     .empty-chakra {
       font-size: 3rem;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
       opacity: 0.25;
       user-select: none;
     }
 
     .empty-state h2 {
-      font-size: 1.4rem;
+      font-size: 1.45rem;
       font-weight: 400;
       color: var(--ink-soft);
       margin-bottom: 8px;
     }
 
     .empty-state p {
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       color: var(--ink-muted);
       font-style: italic;
-      line-height: 1.7;
+      line-height: 1.65;
     }
 
     .empty-suggestions {
-      margin-top: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
     }
 
     .suggestion {
@@ -159,29 +186,39 @@
       background: var(--parchment-2);
       border: 1px solid var(--border-soft);
       border-radius: var(--radius);
-      padding: 9px 14px;
+      padding: 10px 13px;
       cursor: pointer;
       text-align: left;
       font-family: var(--font-display);
       font-style: italic;
-      transition: background var(--transition), border-color var(--transition);
+      line-height: 1.4;
+      transition: background var(--transition), border-color var(--transition), transform var(--transition);
     }
 
     .suggestion:hover {
       background: var(--parchment-3);
       border-color: var(--border);
+      transform: translateY(-1px);
     }
 
+    /* ── Messages ───────────────────────────────────────────── */
     .message {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      animation: fadeUp 200ms ease both;
+      animation: fadeUp 180ms ease both;
     }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(5px); }
       to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .message-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
     .message-role {
@@ -192,10 +229,25 @@
       color: var(--ink-muted);
     }
 
-    .message.user .message-role  { color: var(--saffron); }
+    .message.user .message-role { color: var(--saffron); }
+
+    .btn-copy {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--ink-muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      opacity: 0.65;
+      transition: opacity var(--transition), color var(--transition);
+    }
+
+    .btn-copy:hover { opacity: 1; color: var(--saffron); }
 
     .message-body {
-      font-size: 1rem;
+      font-size: 1.03rem;
       color: var(--ink);
       line-height: 1.75;
     }
@@ -203,18 +255,65 @@
     .message.user .message-body {
       color: var(--ink-soft);
       font-style: italic;
+      font-size: 1.06rem;
     }
 
-    .message-body .citation {
+    .message-body p { margin-bottom: 10px; }
+    .message-body p:last-child { margin-bottom: 0; }
+    .message-body ul, .message-body ol { margin: 8px 0 10px 22px; }
+    .message-body li { margin-bottom: 4px; }
+    .message-body strong { font-weight: 600; color: var(--ink); }
+    .message-body blockquote {
+      border-left: 2px solid var(--saffron-dim);
+      padding-left: 14px;
+      margin: 10px 0;
+      color: var(--ink-soft);
+      font-style: italic;
+    }
+
+    .citation {
       display: inline;
       font-family: var(--font-mono);
       font-size: 0.72rem;
       color: var(--gold);
-      background: rgba(184,151,42,0.08);
-      border: 1px solid rgba(184,151,42,0.25);
+      background: rgba(165, 129, 28, 0.09);
+      border: 1px solid rgba(165, 129, 28, 0.28);
       border-radius: 2px;
-      padding: 1px 5px;
+      padding: 1px 6px;
       white-space: nowrap;
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition), color var(--transition);
+    }
+
+    .citation:hover {
+      background: rgba(196, 93, 34, 0.14);
+      border-color: var(--saffron-dim);
+      color: var(--saffron);
+    }
+
+    .inline-sources {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .source-chip {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      color: var(--ink-soft);
+      background: var(--parchment-2);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 3px 8px;
+      cursor: pointer;
+      transition: border-color var(--transition), color var(--transition), background var(--transition);
+    }
+
+    .source-chip:hover {
+      border-color: var(--saffron-dim);
+      color: var(--saffron);
+      background: var(--parchment-3);
     }
 
     .thinking {
@@ -226,10 +325,7 @@
       font-size: 0.92rem;
     }
 
-    .thinking-dots {
-      display: flex;
-      gap: 4px;
-    }
+    .thinking-dots { display: flex; gap: 4px; }
 
     .thinking-dots span {
       width: 5px;
@@ -247,67 +343,78 @@
       40%           { opacity: 1;   transform: scale(1); }
     }
 
-    .input-bar {
+    /* ── Input Bar ──────────────────────────────────────────── */
+    .input-area {
       grid-area: input;
       border-top: 1px solid var(--border);
-      padding: 16px 36px 20px;
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
       background: var(--parchment);
+      padding: 12px 34px 18px;
     }
 
-    .input-wrap {
-      flex: 1;
-      position: relative;
+    .input-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
     }
+
+    .input-bar {
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    .input-wrap { flex: 1; }
 
     textarea {
       width: 100%;
-      min-height: 48px;
+      min-height: 46px;
       max-height: 140px;
       resize: none;
       background: var(--parchment-2);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 10px 16px;
+      padding: 10px 14px;
       font-family: var(--font-display);
       font-size: 1rem;
       color: var(--ink);
       line-height: 1.5;
       outline: none;
       transition: border-color var(--transition), box-shadow var(--transition);
-      overflow: hidden;
-      height: 48px;
-      box-sizing: border-box;
+      overflow-y: auto;
+      height: 46px;
     }
 
     textarea::placeholder { color: var(--ink-muted); font-style: italic; }
 
     textarea:focus {
       border-color: var(--saffron-dim);
-      box-shadow: 0 0 0 3px rgba(200,105,42,0.08);
+      box-shadow: 0 0 0 3px rgba(196, 93, 34, 0.09);
     }
 
     .btn-send {
-      height: 48px;
-      min-width: 80px;
-      align-self: flex-start;
+      height: 46px;
+      min-width: 82px;
       background: var(--saffron);
       color: var(--parchment);
       border: none;
       border-radius: var(--radius);
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       cursor: pointer;
       transition: background var(--transition), opacity var(--transition);
     }
 
-    .btn-send:hover:not(:disabled) { background: #a8581f; }
-    .btn-send:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-send:hover:not(:disabled) { background: #a44918; }
+    .btn-send:disabled { opacity: 0.45; cursor: not-allowed; }
 
+    /* ── Sources Panel ──────────────────────────────────────── */
     .sources-panel {
       grid-area: sources;
       border-left: 1px solid var(--border);
@@ -318,7 +425,7 @@
     }
 
     .sources-header {
-      padding: 16px 20px 12px;
+      padding: 15px 20px 12px;
       border-bottom: 1px solid var(--border-soft);
       font-family: var(--font-mono);
       font-size: 0.68rem;
@@ -328,77 +435,158 @@
       position: sticky;
       top: 0;
       background: var(--parchment-2);
-      z-index: 1;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
+
+    .btn-close-sources { display: none; }
 
     .sources-empty {
       padding: 28px 20px;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: var(--ink-muted);
       font-style: italic;
       text-align: center;
-      line-height: 1.7;
+      line-height: 1.65;
     }
 
     .source-card {
       padding: 14px 20px;
       border-bottom: 1px solid var(--border-soft);
-      animation: fadeUp 200ms ease both;
+      cursor: pointer;
+      transition: background var(--transition);
+      animation: fadeUp 180ms ease both;
     }
 
+    .source-card:hover { background: var(--parchment-3); }
     .source-card:last-child { border-bottom: none; }
 
     .source-parva {
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--saffron);
-      margin-bottom: 3px;
+      margin-bottom: 2px;
+      display: flex;
+      justify-content: space-between;
     }
 
     .source-section {
-      font-size: 0.82rem;
+      font-size: 0.88rem;
       font-weight: 600;
       color: var(--ink-soft);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .source-preview {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       color: var(--ink-muted);
-      line-height: 1.6;
+      line-height: 1.55;
       font-style: italic;
       display: -webkit-box;
-      -webkit-line-clamp: 3;
+      -webkit-line-clamp: 4;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
 
-    .history-badge {
+    .source-read-hint {
+      margin-top: 6px;
       font-family: var(--font-mono);
-      font-size: 0.65rem;
-      color: var(--ink-muted);
-      letter-spacing: 0.05em;
-      margin-top: 4px;
-      padding: 0 36px;
-      padding-bottom: 2px;
+      font-size: 0.64rem;
+      color: var(--gold);
+      letter-spacing: 0.04em;
     }
 
     .error-msg {
-      background: rgba(200,105,42,0.08);
-      border: 1px solid rgba(200,105,42,0.3);
+      display: inline-block;
+      background: rgba(196, 93, 34, 0.08);
+      border: 1px solid rgba(196, 93, 34, 0.3);
       border-radius: var(--radius);
       padding: 10px 14px;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: var(--saffron);
+    }
+
+    /* ── Full Section Reader Modal ──────────────────────────── */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 21, 16, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--parchment);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      max-width: 760px;
+      width: 100%;
+      max-height: 84dvh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      animation: fadeUp 160ms ease both;
+    }
+
+    .modal-header {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--parchment-2);
+      border-radius: 6px 6px 0 0;
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .modal-subtitle {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--saffron);
+    }
+
+    .modal-body {
+      padding: 22px 26px;
+      overflow-y: auto;
+      font-size: 1.02rem;
+      line-height: 1.8;
+      color: var(--ink);
+    }
+
+    .modal-chunk {
+      margin-bottom: 14px;
+      padding: 6px 10px;
+      border-radius: var(--radius);
+    }
+
+    .modal-chunk.highlighted {
+      background: rgba(196, 93, 34, 0.11);
+      border-left: 3px solid var(--saffron);
     }
 
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
 
-    @media (max-width: 768px) {
+    /* ── Mobile Responsive ──────────────────────────────────── */
+    @media (max-width: 860px) {
       .layout {
         grid-template-columns: 1fr;
         grid-template-areas:
@@ -406,13 +594,29 @@
           "chat"
           "input";
       }
-      .sources-panel { display: none; }
-      .chat-pane { padding: 20px 18px 8px; }
-      .input-bar { padding: 12px 18px 16px; }
+      .header { padding: 12px 16px; }
+      .chat-pane { padding: 18px 16px 12px; }
+      .input-area { padding: 10px 16px 14px; }
+      .empty-suggestions { grid-template-columns: 1fr; }
+      .btn-sources-mobile { display: inline-block; }
+
+      .sources-panel {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(88vw, 360px);
+        z-index: 60;
+        transform: translateX(100%);
+        transition: transform 200ms ease;
+        box-shadow: var(--shadow);
+      }
+      .sources-panel.open { transform: translateX(0); }
+      .btn-close-sources { display: inline-block; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0ms !important; }
+      *, *::before, *::after { animation-duration: 0ms !important; transition-duration: 0ms !important; }
     }
   </style>
 </head>
@@ -421,60 +625,266 @@
 <div class="layout">
 
   <header class="header">
-    <div class="header-title">
-      Mahābhārata <span>∴</span> RAG
-    </div>
-    <div class="header-subtitle">
-      Kisari Mohan Ganguli translation · hybrid retrieval
+    <div class="header-brand">
+      <div class="header-title">Mahābhārata <span>∴</span> RAG</div>
+      <div class="header-subtitle">Kisari Mohan Ganguli translation · grounded Q&amp;A</div>
     </div>
     <div class="header-actions">
-      <button class="btn-reset" onclick="resetChat()">Reset session</button>
+      <select id="parvaFilter" class="parva-select" title="Filter search by Parva">
+        <option value="">All 18 Parvas</option>
+      </select>
+      <button class="btn-ghost btn-sources-mobile" onclick="toggleSourcesDrawer(true)">Sources</button>
+      <button class="btn-ghost" onclick="resetChat()">New session</button>
     </div>
   </header>
 
-  <main class="chat-pane" id="chatPane">
-    <div class="empty-state" id="emptyState">
-      <div class="empty-chakra">☸</div>
-      <h2>Ask about the Mahābhārata</h2>
-      <p>Answers are drawn directly from the KMG English translation.<br/>
-         Sources are shown for every response.</p>
-      <div class="empty-suggestions">
-        <button class="suggestion" onclick="sendSuggestion(this)">Who was Karna, and why did he fight for the Kauravas?</button>
-        <button class="suggestion" onclick="sendSuggestion(this)">What happened at the dice game in the Sabha Parva?</button>
-        <button class="suggestion" onclick="sendSuggestion(this)">What is the Bhagavad Gita about?</button>
-        <button class="suggestion" onclick="sendSuggestion(this)">Describe the relationship between Draupadi and the Pandavas.</button>
+  <main class="chat-pane" id="chatPane"></main>
+
+  <footer class="input-area">
+    <div class="input-meta">
+      <span id="historyBadge">Ready · 13,827 KMG passages indexed</span>
+      <span id="modeBadge"></span>
+    </div>
+    <div class="input-bar">
+      <div class="input-wrap">
+        <textarea
+          id="queryInput"
+          placeholder="Ask a question about the Mahābhārata…"
+          rows="1"
+          onkeydown="handleKey(event)"
+          oninput="autoResize(this)"
+        ></textarea>
       </div>
+      <button class="btn-send" id="sendBtn" onclick="sendQuery()">Ask</button>
     </div>
-  </main>
-
-  <div class="history-badge" id="historyBadge" style="display:none">
-    ○ <span id="historyCount">0</span> turn(s) in context window
-  </div>
-
-  <footer class="input-bar">
-    <div class="input-wrap">
-      <textarea
-        id="queryInput"
-        placeholder="Ask a question about the Mahābhārata…"
-        rows="1"
-        onkeydown="handleKey(event)"
-        oninput="autoResize(this)"
-      ></textarea>
-    </div>
-    <button class="btn-send" id="sendBtn" onclick="sendQuery()">Ask</button>
   </footer>
 
-  <aside class="sources-panel">
-    <div class="sources-header">Retrieved passages</div>
+  <aside class="sources-panel" id="sourcesPanel">
+    <div class="sources-header">
+      <span>Retrieved passages</span>
+      <button class="btn-ghost btn-close-sources" onclick="toggleSourcesDrawer(false)">Close</button>
+    </div>
     <div id="sourcesContent">
-      <div class="sources-empty">Sources will appear here after your first question.</div>
+      <div class="sources-empty">Sources for each answer will appear here. Click any passage or inline citation to read the full KMG section.</div>
     </div>
   </aside>
 
 </div>
 
+<!-- Full Section Reader Modal -->
+<div class="modal-backdrop" id="sectionModal" onclick="if (event.target === this) closeModal()">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <div>
+        <div class="modal-subtitle" id="modalParva"></div>
+        <div class="modal-title" id="modalTitle"></div>
+      </div>
+      <button class="btn-ghost" onclick="closeModal()">Close</button>
+    </div>
+    <div class="modal-body" id="modalBody">Loading section…</div>
+  </div>
+</div>
+
 <script>
+  const STORAGE_KEY = 'mahabharata_rag_v2_session';
   let isLoading = false;
+  let chatHistory = []; // [{ user, assistant, sources }]
+
+  const SUGGESTIONS = [
+    'Who was Karna, and why did he fight for the Kauravas?',
+    'What happened at the dice game in the Sabha Parva?',
+    'How did Bhishma fall on the battlefield?',
+    'List all 18 Parvas of the Mahabharata.',
+  ];
+
+  // ── Persistence ────────────────────────────────────────────
+  function saveSession() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(chatHistory.slice(-20)));
+    } catch (_) {}
+  }
+
+  function loadSession() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) chatHistory = JSON.parse(raw) || [];
+    } catch (_) {
+      chatHistory = [];
+    }
+  }
+
+  // ── Formatting & Safe Markdown ─────────────────────────────
+  function escHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function formatInline(text) {
+    let s = escHtml(text);
+    // Bold & italic
+    s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/\*(.+?)\*/g, '<em>$1</em>');
+    // Clickable citations: [Parva Name, Section 91] or 【Parva Name, Section 91】
+    s = s.replace(/(?:\[|【)([^\]】]{3,85})(?:\]|】)/g, (match, inner) => {
+      const m = inner.match(/^(.+?),\s*Section\s+(\d+)/i);
+      if (m) {
+        const parva = m[1].trim().replace(/'/g, "\\'");
+        const sec = parseInt(m[2], 10);
+        return `<span class="citation" title="Read full section" onclick="openSectionByName('${parva}', ${sec})">[${inner}]</span>`;
+      }
+      return `<span class="citation">[${inner}]</span>`;
+    });
+    return s;
+  }
+
+  function renderMarkdown(text) {
+    if (!text) return '';
+    const lines = text.replace(/\r\n/g, '\n').split('\n');
+    let html = '';
+    let inUl = false;
+    let inOl = false;
+
+    const closeLists = () => {
+      if (inUl) { html += '</ul>'; inUl = false; }
+      if (inOl) { html += '</ol>'; inOl = false; }
+    };
+
+    for (const rawLine of lines) {
+      const line = rawLine.trim();
+      if (!line) {
+        closeLists();
+        continue;
+      }
+      const ulMatch = line.match(/^[-•*]\s+(.+)$/);
+      const olMatch = line.match(/^\d+\.\s+(.+)$/);
+      const bqMatch = line.match(/^>\s*(.+)$/);
+
+      if (ulMatch) {
+        if (inOl) { html += '</ol>'; inOl = false; }
+        if (!inUl) { html += '<ul>'; inUl = true; }
+        html += `<li>${formatInline(ulMatch[1])}</li>`;
+      } else if (olMatch) {
+        if (inUl) { html += '</ul>'; inUl = false; }
+        if (!inOl) { html += '<ol>'; inOl = true; }
+        html += `<li>${formatInline(olMatch[1])}</li>`;
+      } else if (bqMatch) {
+        closeLists();
+        html += `<blockquote>${formatInline(bqMatch[1])}</blockquote>`;
+      } else {
+        closeLists();
+        html += `<p>${formatInline(line)}</p>`;
+      }
+    }
+    closeLists();
+    return html;
+  }
+
+  // ── UI Rendering ───────────────────────────────────────────
+  function renderEmptyState() {
+    const pane = document.getElementById('chatPane');
+    pane.innerHTML = `
+      <div class="empty-state" id="emptyState">
+        <div class="empty-chakra">☸</div>
+        <h2>Ask about the Mahābhārata</h2>
+        <p>Every answer is grounded strictly in the Kisari Mohan Ganguli translation.<br/>
+           Click any citation or source card to read the full section.</p>
+        <div class="empty-suggestions">
+          ${SUGGESTIONS.map(q => `<button class="suggestion" onclick="sendSuggestion(this)">${escHtml(q)}</button>`).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  function appendMessageEl(role, initialHtml = '', rawTextForCopy = '', sources = []) {
+    const empty = document.getElementById('emptyState');
+    if (empty) empty.remove();
+
+    const pane = document.getElementById('chatPane');
+    const wrap = document.createElement('div');
+    wrap.className = `message ${role}`;
+
+    const meta = document.createElement('div');
+    meta.className = 'message-meta';
+
+    const roleLabel = document.createElement('div');
+    roleLabel.className = 'message-role';
+    roleLabel.textContent = role === 'user' ? 'You' : 'Guide';
+    meta.appendChild(roleLabel);
+
+    let copyBtn = null;
+    if (role === 'assistant') {
+      copyBtn = document.createElement('button');
+      copyBtn.className = 'btn-copy';
+      copyBtn.textContent = 'Copy';
+      copyBtn.onclick = () => {
+        navigator.clipboard?.writeText(wrap.dataset.rawText || rawTextForCopy || '');
+        copyBtn.textContent = 'Copied';
+        setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1400);
+      };
+      meta.appendChild(copyBtn);
+    }
+
+    const body = document.createElement('div');
+    body.className = 'message-body';
+    body.innerHTML = initialHtml;
+
+    const chips = document.createElement('div');
+    chips.className = 'inline-sources';
+
+    wrap.dataset.rawText = rawTextForCopy;
+    wrap.appendChild(meta);
+    wrap.appendChild(body);
+    if (role === 'assistant') wrap.appendChild(chips);
+    pane.appendChild(wrap);
+
+    if (sources && sources.length) {
+      populateInlineChips(chips, sources);
+    }
+
+    pane.scrollTop = pane.scrollHeight;
+    return { wrap, body, chips };
+  }
+
+  function populateInlineChips(container, sources) {
+    container.innerHTML = '';
+    for (const s of sources) {
+      const btn = document.createElement('button');
+      btn.className = 'source-chip';
+      btn.textContent = `${s.parva_name} · Sec ${s.section_number}`;
+      btn.onclick = () => openSection(s.parva_number, s.section_number, s.chunk_index);
+      container.appendChild(btn);
+    }
+  }
+
+  function renderSources(sources) {
+    const container = document.getElementById('sourcesContent');
+    if (!sources || sources.length === 0) {
+      container.innerHTML = '<div class="sources-empty">No matching passages found.</div>';
+      return;
+    }
+    container.innerHTML = sources.map(s => `
+      <div class="source-card" onclick="openSection(${s.parva_number}, ${s.section_number}, ${s.chunk_index})">
+        <div class="source-parva">
+          <span>${escHtml(s.parva_name)}</span>
+          <span>Sec ${s.section_number}</span>
+        </div>
+        <div class="source-section">${escHtml(s.section_heading || ('Section ' + s.section_number))}</div>
+        <div class="source-preview">${escHtml(s.preview)}</div>
+        <div class="source-read-hint">Read full section →</div>
+      </div>
+    `).join('');
+  }
+
+  function updateHistoryBadge() {
+    const count = Math.min(chatHistory.length, 4);
+    const badge = document.getElementById('historyBadge');
+    badge.textContent = count > 0
+      ? `○ ${count} turn${count === 1 ? '' : 's'} in context window · per-browser session`
+      : 'Ready · 13,827 KMG passages indexed';
+  }
 
   function autoResize(el) {
     el.style.height = 'auto';
@@ -495,92 +905,76 @@
     sendQuery();
   }
 
-  function appendMessage(role, html) {
-    const empty = document.getElementById('emptyState');
-    if (empty) empty.remove();
-
-    const pane = document.getElementById('chatPane');
-
-    const wrap = document.createElement('div');
-    wrap.className = `message ${role}`;
-
-    const roleLabel = document.createElement('div');
-    roleLabel.className = 'message-role';
-    roleLabel.textContent = role === 'user' ? 'You' : 'Guide';
-
-    const body = document.createElement('div');
-    body.className = 'message-body';
-    body.innerHTML = html;
-
-    wrap.appendChild(roleLabel);
-    wrap.appendChild(body);
-    pane.appendChild(wrap);
-    pane.scrollTop = pane.scrollHeight;
-
-    return wrap;
+  function toggleSourcesDrawer(open) {
+    document.getElementById('sourcesPanel').classList.toggle('open', open);
   }
 
-  function showThinking() {
-    const empty = document.getElementById('emptyState');
-    if (empty) empty.remove();
+  // ── Full Section Reader Modal ──────────────────────────────
+  async function openSection(parvaNumber, sectionNumber, highlightChunkIdx = -1) {
+    const modal = document.getElementById('sectionModal');
+    document.getElementById('modalParva').textContent = 'Loading…';
+    document.getElementById('modalTitle').textContent = `Section ${sectionNumber}`;
+    document.getElementById('modalBody').textContent = 'Fetching full KMG passage…';
+    modal.classList.add('open');
+    toggleSourcesDrawer(false);
 
-    const pane = document.getElementById('chatPane');
-    const el = document.createElement('div');
-    el.id = 'thinking';
-    el.className = 'thinking';
-    el.innerHTML = `
-      <div class="thinking-dots">
-        <span></span><span></span><span></span>
-      </div>
-      Consulting the text…
-    `;
-    pane.appendChild(el);
-    pane.scrollTop = pane.scrollHeight;
-  }
-
-  function removeThinking() {
-    const el = document.getElementById('thinking');
-    if (el) el.remove();
-  }
-
-  function renderSources(sources) {
-    const container = document.getElementById('sourcesContent');
-    if (!sources || sources.length === 0) {
-      container.innerHTML = '<div class="sources-empty">No sources returned.</div>';
-      return;
+    try {
+      const res = await fetch(`/section/${parvaNumber}/${sectionNumber}`);
+      if (!res.ok) throw new Error('Section not found');
+      const data = await res.json();
+      renderSectionModal(data, highlightChunkIdx);
+    } catch (err) {
+      document.getElementById('modalBody').innerHTML =
+        `<span class="error-msg">Could not load this section.</span>`;
     }
-    container.innerHTML = sources.map(s => `
-      <div class="source-card">
-        <div class="source-parva">${escHtml(s.parva_name)}</div>
-        <div class="source-section">Section ${s.section_number}</div>
-        <div class="source-preview">${escHtml(s.preview)}</div>
+  }
+
+  async function openSectionByName(parvaName, sectionNumber) {
+    const modal = document.getElementById('sectionModal');
+    document.getElementById('modalParva').textContent = parvaName;
+    document.getElementById('modalTitle').textContent = `Section ${sectionNumber}`;
+    document.getElementById('modalBody').textContent = 'Fetching full KMG passage…';
+    modal.classList.add('open');
+
+    try {
+      const url = `/section-by-name?parva=${encodeURIComponent(parvaName)}&section=${sectionNumber}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('Section not found');
+      const data = await res.json();
+      renderSectionModal(data, -1);
+    } catch (err) {
+      document.getElementById('modalBody').innerHTML =
+        `<span class="error-msg">Could not find "${escHtml(parvaName)}, Section ${sectionNumber}".</span>`;
+    }
+  }
+
+  function renderSectionModal(data, highlightChunkIdx) {
+    document.getElementById('modalParva').textContent =
+      `Parva ${data.parva_number} · ${data.parva_name}`;
+    document.getElementById('modalTitle').textContent =
+      data.section_heading || `Section ${data.section_number}`;
+
+    const body = document.getElementById('modalBody');
+    body.innerHTML = data.chunks.map(c => `
+      <div class="modal-chunk ${c.chunk_index === highlightChunkIdx ? 'highlighted' : ''}"
+           data-chunk="${c.chunk_index}">
+        ${escHtml(c.text)}
       </div>
     `).join('');
+
+    const target = body.querySelector('.highlighted');
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
-  function formatAnswer(text) {
-    const escaped = escHtml(text);
-    return escaped.replace(
-      /\[([^\]]{3,80})\]/g,
-      '<span class="citation">[$1]</span>'
-    );
+  function closeModal() {
+    document.getElementById('sectionModal').classList.remove('open');
   }
 
-  function escHtml(str) {
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModal();
+  });
 
-  function updateHistoryBadge(count) {
-    const badge = document.getElementById('historyBadge');
-    const span  = document.getElementById('historyCount');
-    badge.style.display = count > 0 ? 'block' : 'none';
-    span.textContent = count;
-  }
-
+  // ── Streaming Chat Request ─────────────────────────────────
   async function sendQuery() {
     if (isLoading) return;
 
@@ -588,37 +982,94 @@
     const query = input.value.trim();
     if (!query) return;
 
+    const parvaFilter = document.getElementById('parvaFilter').value || null;
+
     isLoading = true;
     document.getElementById('sendBtn').disabled = true;
     input.value = '';
-    input.style.height = 'auto';
+    input.style.height = '46px';
 
-    appendMessage('user', escHtml(query));
-    showThinking();
+    appendMessageEl('user', escHtml(query));
+
+    const { wrap, body, chips } = appendMessageEl(
+      'assistant',
+      `<div class="thinking"><div class="thinking-dots"><span></span><span></span><span></span></div><span id="streamStatus">Consulting the text…</span></div>`
+    );
+
+    const historyPayload = chatHistory.slice(-4).map(t => ({
+      user: t.user,
+      assistant: t.assistant,
+    }));
+
+    let accumulated = '';
+    let latestSources = [];
 
     try {
-      const res = await fetch('/chat', {
-        method : 'POST',
+      const res = await fetch('/chat/stream', {
+        method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body   : JSON.stringify({ query }),
+        body: JSON.stringify({
+          query,
+          history: historyPayload,
+          parva_filter: parvaFilter,
+        }),
       });
 
-      removeThinking();
-
-      if (!res.ok) {
-        const err = await res.json().catch(() => ({ detail: 'Unknown error' }));
-        appendMessage('assistant', `<span class="error-msg">Error: ${escHtml(err.detail)}</span>`);
+      if (!res.ok || !res.body) {
+        const err = await res.json().catch(() => ({ detail: 'Server error' }));
+        body.innerHTML = `<span class="error-msg">Error: ${escHtml(err.detail || 'Request failed')}</span>`;
         return;
       }
 
-      const data = await res.json();
-      appendMessage('assistant', formatAnswer(data.answer));
-      renderSources(data.sources);
-      updateHistoryBadge(data.history_length);
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+      const pane = document.getElementById('chatPane');
 
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+
+        const parts = buffer.split('\n\n');
+        buffer = parts.pop() || '';
+
+        for (const part of parts) {
+          const line = part.trim();
+          if (!line.startsWith('data:')) continue;
+          let evt;
+          try {
+            evt = JSON.parse(line.slice(5).trim());
+          } catch (_) {
+            continue;
+          }
+
+          if (evt.type === 'status') {
+            const st = body.querySelector('#streamStatus');
+            if (st) st.textContent = evt.message;
+          } else if (evt.type === 'sources') {
+            latestSources = evt.sources || [];
+            renderSources(latestSources);
+            populateInlineChips(chips, latestSources);
+          } else if (evt.type === 'token') {
+            accumulated += evt.text;
+            wrap.dataset.rawText = accumulated;
+            body.innerHTML = renderMarkdown(accumulated);
+            pane.scrollTop = pane.scrollHeight;
+          } else if (evt.type === 'error') {
+            body.innerHTML = `<span class="error-msg">Error: ${escHtml(evt.message)}</span>`;
+            return;
+          }
+        }
+      }
+
+      if (accumulated) {
+        chatHistory.push({ user: query, assistant: accumulated, sources: latestSources });
+        saveSession();
+        updateHistoryBadge();
+      }
     } catch (err) {
-      removeThinking();
-      appendMessage('assistant', `<span class="error-msg">Could not reach the server. Is it running?</span>`);
+      body.innerHTML = `<span class="error-msg">Could not reach the server. Please try again.</span>`;
     } finally {
       isLoading = false;
       document.getElementById('sendBtn').disabled = false;
@@ -626,34 +1077,55 @@
     }
   }
 
-  async function resetChat() {
-    await fetch('/reset', { method: 'POST' });
-
-    const pane = document.getElementById('chatPane');
-    pane.innerHTML = `
-      <div class="empty-state" id="emptyState">
-        <div class="empty-chakra">☸</div>
-        <h2>Ask about the Mahābhārata</h2>
-        <p>Answers are drawn directly from the KMG English translation.<br/>
-           Sources are shown for every response.</p>
-        <div class="empty-suggestions">
-          <button class="suggestion" onclick="sendSuggestion(this)">Who was Karna, and why did he fight for the Kauravas?</button>
-          <button class="suggestion" onclick="sendSuggestion(this)">What happened at the dice game in the Sabha Parva?</button>
-          <button class="suggestion" onclick="sendSuggestion(this)">What is the Bhagavad Gita about?</button>
-          <button class="suggestion" onclick="sendSuggestion(this)">Describe the relationship between Draupadi and the Pandavas.</button>
-        </div>
-      </div>
-    `;
-
+  function resetChat() {
+    chatHistory = [];
+    saveSession();
+    renderEmptyState();
     document.getElementById('sourcesContent').innerHTML =
-      '<div class="sources-empty">Sources will appear here after your first question.</div>';
-
-    updateHistoryBadge(0);
+      '<div class="sources-empty">Sources for each answer will appear here. Click any passage or inline citation to read the full KMG section.</div>';
+    updateHistoryBadge();
   }
 
-  window.addEventListener('load', () => {
+  // ── Bootstrap ──────────────────────────────────────────────
+  async function bootstrap() {
+    loadSession();
+    if (chatHistory.length > 0) {
+      for (const turn of chatHistory) {
+        appendMessageEl('user', escHtml(turn.user));
+        appendMessageEl('assistant', renderMarkdown(turn.assistant), turn.assistant, turn.sources || []);
+      }
+      const last = chatHistory[chatHistory.length - 1];
+      if (last && last.sources) renderSources(last.sources);
+    } else {
+      renderEmptyState();
+    }
+    updateHistoryBadge();
+
+    try {
+      const [parvaRes, healthRes] = await Promise.all([
+        fetch('/parvas'),
+        fetch('/health'),
+      ]);
+      if (parvaRes.ok) {
+        const { parvas } = await parvaRes.json();
+        const select = document.getElementById('parvaFilter');
+        for (const p of parvas) {
+          const opt = document.createElement('option');
+          opt.value = p.parva_name;
+          opt.textContent = `${p.parva_number}. ${p.parva_name}`;
+          select.appendChild(opt);
+        }
+      }
+      if (healthRes.ok) {
+        const h = await healthRes.json();
+        document.getElementById('modeBadge').textContent = `${h.model} · ${h.retrieval_mode}`;
+      }
+    } catch (_) {}
+
     document.getElementById('queryInput').focus();
-  });
+  }
+
+  window.addEventListener('load', bootstrap);
 </script>
 
 </body>
