@@ -2,6 +2,8 @@
 
 A retrieval-augmented generation (RAG) explorer over the full 18-parva Kisari Mohan Ganguli (KMG) English translation of the Mahabharata — grounded strictly in the source text with clickable inline citations and a full-section reader.
 
+**Live demo:** [https://mahabharata-rag-three.vercel.app](https://mahabharata-rag-three.vercel.app)
+
 ## What's New in v2 ($0/month, Zero Credit Card, Zero External DB)
 - **Zero-PyTorch, Zero-External-DB, ~90 MB RAM:** Replaced PyTorch + Sentence-Transformers + ChromaDB + in-memory BM25 (~2 GB RAM, ~4 GB Docker) with:
   - **SQLite FTS5** (`data/mahabharata_fts.db`, 24.6 MB) for Porter-stemmed BM25 lexical search, structured 18-Parva metadata, and full-section reading.
